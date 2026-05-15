@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odyssey Cultures - 龚玉婷</title>
+    <style>
+        :root {
+            --primary-color: #c17d98;
+            --primary-hover: #a8637d;
+            --text-dark: #3d2e38;
+            --text-light: #8a7a84;
+            --bg-body: #fdf6f0;
+            --bg-card: #fffaf7;
+            --bg-soft: #fef3ec;
+            --border-radius: 16px;
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: var(--transition-smooth);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 250, 247, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(193, 125, 152, 0.12);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.02);
+            padding: 16px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.5px;
+            color: var(--text-dark);
+        }
+        .logo img {
+            width: 26px;
+            height: 26px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav>a,
+        .dropdown {
+            margin-right: 24px;
+            position: relative;
+        }
+
+        nav a {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        nav>a::after,
+        .drop-toggle::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: var(--transition-smooth);
+        }
+        nav>a:hover,
+        .drop-toggle:hover {
+            color: var(--primary-color);
+        }
+        nav>a:hover::after,
+        .dropdown:hover .drop-toggle::after {
+            width: 100%;
+        }
+        .dropdown:hover .drop-toggle {
+            color: var(--primary-color);
+        }
+
+        .dropdown {
+            position: relative;
+            padding: 10px 0;
+        }
+
+        .drop-toggle {
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 150%;
+            left: 50%;
+            transform: translateX(-50%) translateY(15px);
+            background: rgba(255, 250, 247, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(193, 125, 152, 0.15);
+            padding: 8px 0;
+            list-style: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+            top: 100%;
+        }
+
+        .dropdown-menu li {
+            margin: 0;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .dropdown-menu a:hover {
+            background-color: rgba(193, 125, 152, 0.06);
+            color: var(--primary-color);
+            padding-left: 24px;
+        }
+
+        .postcode-form {
+            display: flex;
+            gap: 8px;
+        }
+        .postcode-form input {
+            padding: 10px 16px;
+            border: 1px solid #e8dcd5;
+            border-radius: 8px;
+            outline: none;
+            transition: var(--transition-smooth);
+            width: 180px;
+            background: #fffaf7;
+            color: var(--text-dark);
+        }
+        .postcode-form input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(193, 125, 152, 0.08);
+        }
+        .postcode-form button {
+            padding: 10px 24px;
+            background: var(--bg-card);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        .postcode-form button:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(193, 125, 152, 0.2);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 0 60px;
+        }
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #3d2e38 0%, #8a6d7a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--text-light);
+            font-size: 18px;
+        }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+        .btn {
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition-smooth);
+            font-size: 16px;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            box-shadow: 0 8px 20px rgba(193, 125, 152, 0.2);
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(193, 125, 152, 0.3);
+        }
+        .btn-outline {
+            background-color: var(--bg-card);
+            border: 1px solid #e8dcd5;
+            color: var(--text-dark);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        .hero-img {
+            max-width: 85%;
+            height: auto;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            transition: var(--transition-smooth);
+        }
+        .hero-img:hover {
+            transform: scale(1.02);
+        }
+
+        .features-section {
+            padding: 100px 0;
+        }
+        .features-section h2 {
+            font-size: 32px;
+            margin-bottom: 50px;
+            text-align: center;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .features-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .feature-card {
+            flex: 1 1 220px;
+            background: var(--bg-card);
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(193, 125, 152, 0.08);
+            transition: var(--transition-smooth);
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            border-color: rgba(193, 125, 152, 0.18);
+        }
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #c17d98 0%, #d9a8b9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 16px rgba(193, 125, 152, 0.18);
+        }
+        .feature-icon img {
+            width: 28px;
+            height: 28px;
+            filter: invert(100%);
+        }
+        .feature-card h3 {
+            margin-bottom: 16px;
+            font-size: 22px;
+        }
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+        .quote-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .quote-link img {
+            width: 14px;
+            height: 14px;
+            filter: invert(36%) sepia(98%) saturate(3015%) hue-rotate(200deg) brightness(98%) contrast(106%);
+            transition: transform 0.3s ease;
+        }
+        .quote-link:hover img {
+            transform: translateX(5px);
+        }
+
+        .stats-section {
+            padding: 80px 0;
+            background: var(--bg-soft);
+            border-top: 1px solid rgba(193, 125, 152, 0.08);
+            border-bottom: 1px solid rgba(193, 125, 152, 0.08);
+        }
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            gap: 30px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+        .stat-item {
+            flex: 1 1 180px;
+            padding: 30px 20px;
+        }
+        .stat-number {
+            font-size: 48px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #c17d98 0%, #d9a8b9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-label {
+            font-size: 15px;
+            color: var(--text-light);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .stat-divider {
+            width: 1px;
+            background: rgba(193, 125, 152, 0.15);
+            align-self: stretch;
+        }
+
+        .testimonials-section {
+            padding: 100px 0;
+            text-align: center;
+        }
+        .testimonials-section h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 60px;
+            color: var(--text-dark);
+        }
+        .testimonials-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .testimonial-card {
+            flex: 1 1 300px;
+            background: var(--bg-card);
+            padding: 40px 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            border: 1px solid rgba(193, 125, 152, 0.08);
+            transition: var(--transition-smooth);
+            text-align: left;
+            position: relative;
+        }
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        }
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f5e6ed, #d9a8b9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 16px rgba(193, 125, 152, 0.12);
+        }
+        .testimonial-avatar img {
+            width: 28px;
+            height: 28px;
+            filter: invert(100%);
+        }
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 24px;
+            line-height: 1.8;
+            position: relative;
+            padding-left: 20px;
+        }
+        .testimonial-text::before {
+            content: '"';
+            position: absolute;
+            left: 0;
+            top: -10px;
+            font-size: 40px;
+            color: var(--primary-color);
+            opacity: 0.25;
+            font-family: serif;
+            line-height: 1;
+        }
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .testimonial-location {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        .carousel-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 60px auto 100px;
+            overflow: hidden;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        }
+        .slides {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .slide {
+            min-width: 100%;
+        }
+        .slide img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            display: block;
+        }
+        .prev-btn,
+        .next-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 250, 247, 0.8);
+            backdrop-filter: blur(5px);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            color: var(--text-dark);
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .prev-btn {
+            left: 24px;
+        }
+        .next-btn {
+            right: 24px;
+        }
+        .prev-btn:hover,
+        .next-btn:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        footer {
+            background-color: var(--bg-card);
+            padding: 80px 0 40px;
+            border-top: 1px solid #efe3db;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+        }
+        .footer-columns {
+            display: flex;
+            gap: 100px;
+            flex-wrap: wrap;
+        }
+        .footer-col h4 {
+            margin-bottom: 24px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+        .footer-col ul li a {
+            color: var(--text-light);
+            transition: var(--transition-smooth);
+        }
+        .footer-col ul li a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+        .copyright {
+            color: #b0a0a8;
+            margin-top: 50px;
+        }
+
+        .student-badge {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(255, 250, 247, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 12px 24px;
+            border-radius: 50px;
+            box-shadow: 0 8px 32px rgba(61, 46, 56, 0.06);
+            border: 1px solid rgba(193, 125, 152, 0.15);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-dark);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition-smooth);
+            animation: floatUp 1s ease-out;
+        }
+        .student-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(61, 46, 56, 0.1);
+        }
+        .student-badge span.dot {
+            width: 10px;
+            height: 10px;
+            background-color: #7eb8a0;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 0 0 rgba(126, 184, 160, 0.6);
+            animation: pulse 2s infinite;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 100px;
+            right: 30px;
+            z-index: 999;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 20px;
+            box-shadow: 0 6px 20px rgba(193, 125, 152, 0.25);
+            transition: var(--transition-smooth);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .back-to-top:hover {
+            background: var(--primary-hover);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 28px rgba(193, 125, 152, 0.35);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 0.8s all cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(126, 184, 160, 0.6);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 6px rgba(126, 184, 160, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(126, 184, 160, 0);
+            }
+        }
+        @keyframes floatUp {
+            from {
+                opacity: 0;
+                bottom: -20px;
+            }
+            to {
+                opacity: 1;
+                bottom: 30px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+            .features-grid,
+            .testimonials-grid {
+                gap: 20px;
+            }
+            .feature-card {
+                min-width: 45%;
+            }
+            .footer-columns {
+                gap: 50px;
+            }
+            .slide img {
+                height: 400px;
+            }
+            .stat-number {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                padding: 10px 0;
+            }
+            .logo-nav {
+                flex-direction: column;
+                gap: 15px;
+                width: 100%;
+            }
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            nav>a,
+            .dropdown {
+                margin-right: 0;
+            }
+            .postcode-form {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 40px 0;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            .hero p {
+                font-size: 15px;
+                padding: 0 10px;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto 40px;
+            }
+            .hero-img {
+                max-width: 100%;
+                border-radius: 12px;
+            }
+
+            .features-section,
+            .testimonials-section {
+                padding: 50px 0;
+            }
+            .feature-card,
+            .testimonial-card {
+                min-width: 100%;
+            }
+
+            .stats-section {
+                padding: 50px 0;
+            }
+            .stats-grid {
+                gap: 20px;
+            }
+            .stat-divider {
+                display: none;
+            }
+            .stat-number {
+                font-size: 32px;
+            }
+
+            .carousel-container {
+                margin: 30px auto 60px;
+                border-radius: 12px;
+            }
+            .slide img {
+                height: 250px;
+            }
+            .prev-btn,
+            .next-btn {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+            .prev-btn {
+                left: 10px;
+            }
+            .next-btn {
+                right: 10px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 40px;
+            }
+            .footer-columns {
+                flex-direction: column;
+                gap: 30px;
+                width: 100%;
+                align-items: center;
+            }
+            .copyright {
+                margin-top: 0;
+                margin-bottom: 30px;
+                order: -1;
+            }
+
+            .student-badge {
+                bottom: 15px;
+                right: 50%;
+                transform: translateX(50%);
+                padding: 8px 16px;
+                font-size: 13px;
+                width: max-content;
+            }
+            .student-badge:hover {
+                transform: translateX(50%) translateY(-3px);
+            }
+
+            .back-to-top {
+                bottom: 80px;
+                right: 16px;
+                width: 40px;
+                height: 40px;
+                font-size: 16px;
+            }
+
+            .dropdown-menu {
+                left: 50%;
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo-nav">
+                <div class="logo">
+                    <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/globe2.svg" alt="Logo"> Odyssey Cultures
+                </div>
+                <nav>
+                    <a href="#">Home</a>
+                    <a href="#">About</a>
+                    <div class="dropdown">
+                        <a href="#" class="drop-toggle">Journeys ▾</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="#">Ancient Wonders</a></li>
+                            <li><a href="#">Living Traditions</a></li>
+                            <li><a href="#">Culinary Trails</a></li>
+                            <li><a href="#">Festival Immersions</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            <div class="postcode-form">
+                <input type="text" placeholder="Search destinations">
+                <button>Explore</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero reveal">
+            <h1>Embark on a World Cultural Odyssey</h1>
+            <p>Welcome to Odyssey Cultures, where we curate immersive expeditions across the globe. From the timeless wonders of ancient civilizations to vibrant living traditions, we invite you to travel deeper—connecting with artisans, storytellers, and communities in every corner of the world. Let every journey become a chapter in your own cultural odyssey.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary">Plan Your Odyssey</button>
+                <button class="btn btn-outline">Contact Us</button>
+            </div>
+            <img src="./kordi_vahle-dolomites.jpg" alt="World Heritage" class="hero-img">
+        </section>
+
+        <section class="features-section reveal">
+            <h2>Uncover the World's Cultural Treasures</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/bank.svg" alt="Ancient Wonders"></div>
+                    <h3>Ancient Wonders</h3>
+                    <p>Stand in the shadow of Petra, Angkor Wat, and Machu Picchu. Our expert historians bring crumbling stones to life, revealing the secrets of empires long past.</p>
+                    <a href="#" class="quote-link">Learn more <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/chevron-right.svg" alt=">"></a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/people.svg" alt="Living Traditions"></div>
+                    <h3>Living Traditions</h3>
+                    <p>Learn bamboo weaving in Kyoto, dance with Maasai warriors in Kenya, or paint icons in a Greek monastery. Keep ancient crafts alive through hands-on encounters.</p>
+                    <a href="#" class="quote-link">Learn more <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/chevron-right.svg" alt=">"></a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/egg-fried.svg" alt="Culinary Trails"></div>
+                    <h3>Culinary Trails</h3>
+                    <p>Taste your way through Marrakech's spice markets, Bangkok's floating kitchens, and Oaxaca's mole masters. Every dish is a passport to a culture's soul.</p>
+                    <a href="#" class="quote-link">Learn more <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/chevron-right.svg" alt=">"></a>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/calendar-event.svg" alt="Festival Immersions"></div>
+                    <h3>Festival Immersions</h3>
+                    <p>Join Holi in India, Carnival in Rio, or the Lantern Festival in Taiwan. We don't just observe celebrations—we become part of the joy, color, and rhythm.</p>
+                    <a href="#" class="quote-link">Learn more <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/chevron-right.svg" alt=">"></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="carousel-container reveal">
+            <div class="slides" id="slideTrack">
+                <div class="slide"><img src="./leonhard_niederwimmer-rome.jpg" alt="Ancient Ruins"></div>
+                <div class="slide"><img src="./liggraphy-hamburg.jpg" alt="Traditional Craft"></div>
+                <div class="slide"><img src="./food.png" alt="Culinary Arts"></div>
+                <div class="slide"><img src="./sandro50-woman.jpg" alt="Festival Colors"></div>
+            </div>
+            <button class="prev-btn" onclick="moveSlide(-1)">&#10094;</button>
+            <button class="next-btn" onclick="moveSlide(1)">&#10095;</button>
+        </section>
+    </div>
+
+    <section class="stats-section reveal">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">60+</div>
+                    <div class="stat-label">Countries Explored</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number">300+</div>
+                    <div class="stat-label">Cultural Experiences</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number">15k+</div>
+                    <div class="stat-label">Happy Travelers</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section reveal">
+        <div class="container">
+            <h2>Stories from Fellow Travelers</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-avatar">
+                        <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/person-circle.svg" alt="avatar">
+                    </div>
+                    <p class="testimonial-text">
+                        The ancient city tour in Kyoto was a life-changing experience. Walking through centuries-old temples with a local historian made history come alive in ways I never imagined.
+                    </p>
+                    <div class="testimonial-author">Sarah Mitchell</div>
+                    <div class="testimonial-location">United States — Ancient Wonders Tour</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-avatar">
+                        <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/person-circle.svg" alt="avatar">
+                    </div>
+                    <p class="testimonial-text">
+                        The artisan workshop in Tuscany was the highlight of our trip. We learned traditional pottery techniques passed down for generations and brought home our own creations.
+                    </p>
+                    <div class="testimonial-author">James & Emily Chen</div>
+                    <div class="testimonial-location">Canada — Living Traditions Experience</div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-avatar">
+                        <img src="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/icons/person-circle.svg" alt="avatar">
+                    </div>
+                    <p class="testimonial-text">
+                        Celebrating Holi in Rajasthan with Odyssey Cultures was pure magic. We weren't just spectators—we were welcomed into families, covered in colors, and felt the true spirit of India.
+                    </p>
+                    <div class="testimonial-author">Maria Rodriguez</div>
+                    <div class="testimonial-location">Spain — Festival Immersion</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="reveal">
+        <div class="container footer-content">
+            <div class="copyright">
+                <p>Odyssey Cultures</p>
+                <p style="margin-top: 10px;">© 2026 All rights reserved.</p>
+            </div>
+            <div class="footer-columns">
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Contact Support</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Journeys</h4>
+                    <ul>
+                        <li><a href="#">Ancient Wonders</a></li>
+                        <li><a href="#">Living Traditions</a></li>
+                        <li><a href="#">Culinary Trails</a></li>
+                        <li><a href="#">Festival Immersions</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" title="Back to top">&#8593;</button>
+
+    <div class="student-badge">
+        <span class="dot"></span>
+        <span>Name: <strong>Gong Yuting</strong></span> |
+        <span>Student number: <strong>23110941018</strong></span>
+    </div>
+
+    <script>
+        let currentIndex = 0;
+        const slides = document.querySelectorAll('.slide');
+        const slideTrack = document.getElementById('slideTrack');
+        const totalSlides = slides.length;
+
+        function moveSlide(direction) {
+            currentIndex += direction;
+            if (currentIndex >= totalSlides) currentIndex = 0;
+            if (currentIndex < 0) currentIndex = totalSlides - 1;
+            const translateX = -(currentIndex * 100);
+            slideTrack.style.transform = `translateX(${translateX}%)`;
+        }
+
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+            reveal();
+        });
+
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        reveal();
+    </script>
+</body>
+</html>
